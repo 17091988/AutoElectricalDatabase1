@@ -1,0 +1,23 @@
+{
+  "servers": {
+    "auto-electrical-github": {
+      "type": "stdio",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "mcp_server"],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "GITHUB_TOKEN": "${input:github_token}",
+        "GITHUB_REPOSITORY": "17091988/AutoElectricalDatabase1",
+        "GITHUB_BRANCH": "main"
+      }
+    }
+  },
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "github_token",
+      "description": "Fine-grained GitHub token (Contents: read only)",
+      "password": true
+    }
+  ]
+}
