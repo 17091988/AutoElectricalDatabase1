@@ -54,7 +54,6 @@ async def ask_agent(
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt},
             ],
-            temperature=0.1,
         )
         content = response.choices[0].message.content or ""
         return AgentReport(agent=name, status="ok", content=content)
